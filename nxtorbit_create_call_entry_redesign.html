@@ -1,0 +1,305 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif}
+.shell{display:flex;min-height:100vh;background:#f0f4f8}
+.sidebar{width:220px;background:#0d4a4a;display:flex;flex-direction:column;padding:0;flex-shrink:0}
+.sidebar-logo{padding:18px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.sidebar-logo span{font-size:20px;font-weight:700;color:#fff;letter-spacing:-0.5px}
+.sidebar-logo span em{color:#4ecda4;font-style:normal}
+.nav-section{padding:8px 0}
+.nav-label{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;padding:10px 20px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;color:rgba(255,255,255,0.75);cursor:pointer;transition:background 0.15s}
+.nav-item:hover{background:rgba(255,255,255,0.07)}
+.nav-item.active{background:rgba(78,205,164,0.15);color:#4ecda4;border-right:3px solid #4ecda4}
+.nav-item i{font-size:16px;flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:#fff;border-bottom:1px solid #e2e8f0;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.breadcrumb{font-size:13px;color:#64748b;display:flex;align-items:center;gap:6px}
+.breadcrumb .sep{color:#cbd5e1}
+.breadcrumb .current{color:#0f172a;font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.topbar-search{border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:13px;color:#334155;outline:none;width:200px;background:#f8fafc}
+.topbar-search:focus{border-color:#4ecda4}
+.avatar{width:34px;height:34px;border-radius:50%;background:#0d4a4a;color:#4ecda4;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.user-info{text-align:right}
+.user-info .name{font-size:13px;font-weight:600;color:#0f172a}
+.user-info .role{font-size:11px;color:#64748b}
+.page-content{flex:1;overflow-y:auto;padding:24px}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.page-title{font-size:20px;font-weight:700;color:#0f172a}
+.header-actions{display:flex;gap:10px}
+.btn-outline{border:1.5px solid #0d4a4a;color:#0d4a4a;background:#fff;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
+.btn-outline:hover{background:#f0faf7}
+.form-card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:16px;overflow:hidden}
+.card-header{padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:10px}
+.card-header-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.card-header-icon.teal{background:#e6faf4;color:#0d9e6e}
+.card-header-icon.blue{background:#eff6ff;color:#2563eb}
+.card-header-icon.amber{background:#fffbeb;color:#d97706}
+.card-header-title{font-size:14px;font-weight:600;color:#0f172a}
+.card-body{padding:20px}
+.form-grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-1{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:12px;font-weight:600;color:#475569;letter-spacing:0.3px}
+.form-label .req{color:#e53e3e;margin-left:2px}
+.form-input,.form-select{border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 12px;font-size:13px;color:#0f172a;outline:none;background:#fff;transition:border-color 0.15s;width:100%}
+.form-input:focus,.form-select:focus{border-color:#4ecda4;box-shadow:0 0 0 3px rgba(78,205,164,0.1)}
+.form-input::placeholder{color:#94a3b8}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+.form-textarea{border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 12px;font-size:13px;color:#0f172a;outline:none;background:#fff;resize:vertical;min-height:80px;width:100%;font-family:inherit}
+.form-textarea:focus{border-color:#4ecda4;box-shadow:0 0 0 3px rgba(78,205,164,0.1)}
+.input-with-icon{position:relative}
+.input-with-icon .form-input{padding-right:36px}
+.input-with-icon .icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:15px;pointer-events:none}
+.add-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#0d9e6e;font-weight:500;cursor:pointer;padding:4px 0}
+.add-link:hover{color:#0d7a57}
+.contact-row{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:12px;align-items:start;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0}
+.contact-check{width:18px;height:18px;accent-color:#0d4a4a;cursor:pointer;margin-top:10px}
+.badge-entry{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500;background:#e6faf4;color:#0a6e52;display:inline-flex;align-items:center;gap:4px;width:fit-content;margin-top:4px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#10b981;flex-shrink:0}
+.divider{height:1px;background:#f1f5f9;margin:4px 0}
+.form-actions{display:flex;align-items:center;justify-content:space-between;padding:16px 0 0}
+.actions-left{display:flex;gap:10px}
+.actions-right{display:flex;gap:10px}
+.btn-ghost{border:1.5px solid #e2e8f0;background:#fff;color:#64748b;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer}
+.btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn-danger{border:1.5px solid #fee2e2;background:#fff;color:#dc2626;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer}
+.btn-danger:hover{background:#fef2f2}
+.btn-primary{border:none;background:#0d4a4a;color:#fff;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#0a3d3d}
+.btn-primary i{font-size:16px}
+.entry-id{font-size:11px;color:#94a3b8;font-weight:500;font-family:monospace}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">Create Call Entry form – redesigned layout</h2>
+
+<div class="shell">
+  <div class="sidebar">
+    <div class="sidebar-logo"><span>NXT<em>orbit</em></span></div>
+    <div class="nav-section">
+      <div class="nav-label">Main</div>
+      <div class="nav-item"><i class="ti ti-layout-dashboard"></i> Sales Dashboard</div>
+      <div class="nav-item active"><i class="ti ti-briefcase"></i> Sales Organizer</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Sales Organizer</div>
+      <div class="nav-item" style="padding-left:30px"><i class="ti ti-git-branch"></i> Pipeline Data</div>
+      <div class="nav-item" style="padding-left:30px"><i class="ti ti-plus"></i> Create Pipeline</div>
+      <div class="nav-item active" style="padding-left:30px;background:rgba(78,205,164,0.15);color:#4ecda4;border-right:3px solid #4ecda4"><i class="ti ti-phone-call"></i> Create Call Entry</div>
+      <div class="nav-item" style="padding-left:30px"><i class="ti ti-list"></i> Call Entry List</div>
+      <div class="nav-item" style="padding-left:30px"><i class="ti ti-help-circle"></i> Enquiry</div>
+      <div class="nav-item" style="padding-left:30px"><i class="ti ti-file-invoice"></i> Quotation</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Logistics</div>
+      <div class="nav-item"><i class="ti ti-bookmark"></i> Booking</div>
+      <div class="nav-item"><i class="ti ti-truck-delivery"></i> Shipment</div>
+      <div class="nav-item"><i class="ti ti-chart-bar"></i> Report</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="breadcrumb">
+        <span>Dashboard</span><span class="sep">/</span>
+        <span>Sales Organizer</span><span class="sep">/</span>
+        <span>Call Entry</span><span class="sep">/</span>
+        <span class="current">Create Call Entry</span>
+      </div>
+      <div class="topbar-right">
+        <input class="topbar-search" type="text" placeholder="Search…">
+        <i class="ti ti-bell" style="font-size:18px;color:#64748b"></i>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar">KS</div>
+          <div class="user-info">
+            <div class="name">Kedar Shetgaonkar</div>
+            <div class="role">Senior Manager – Sales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Create Call Entry</div>
+          <div class="entry-id">Auto-generated: CE-MUM-2026-XXXX &nbsp;·&nbsp; PUNE branch</div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-outline"><i class="ti ti-history" style="font-size:15px"></i> Call History</button>
+          <button class="btn-outline"><i class="ti ti-file-text" style="font-size:15px"></i> Quotation History</button>
+        </div>
+      </div>
+
+      <!-- SECTION 1: Customer Details -->
+      <div class="form-card">
+        <div class="card-header">
+          <div class="card-header-icon teal"><i class="ti ti-user-circle" aria-hidden="true"></i></div>
+          <div>
+            <div class="card-header-title">Customer Details</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-grid grid-4">
+            <div class="form-group">
+              <label class="form-label">Customer Name <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <select class="form-select"><option value="">Select customer…</option></select>
+              </div>
+              <span class="add-link"><i class="ti ti-plus" style="font-size:13px"></i> Add Customer</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Call Mode <span class="req">*</span></label>
+              <select class="form-select"><option>Visit</option><option>Phone</option><option>Video Call</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Call Date <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <input type="date" class="form-input" value="2026-05-08">
+                <i class="ti ti-calendar icon" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Call Start Time <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <input type="time" class="form-input">
+                <i class="ti ti-clock icon" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid grid-4" style="margin-top:14px">
+            <div class="form-group">
+              <label class="form-label">Call End Time <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <input type="time" class="form-input">
+                <i class="ti ti-clock icon" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Call Status <span class="req">*</span></label>
+              <select class="form-select"><option>Interested</option><option>Not Interested</option><option>Callback</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Customer Type</label>
+              <input type="text" class="form-input" placeholder="Auto-filled" readonly style="background:#f8fafc;color:#64748b">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Frequency</label>
+              <select class="form-select"><option value="">Select…</option><option>Weekly</option><option>Monthly</option></select>
+            </div>
+          </div>
+
+          <div class="form-grid grid-4" style="margin-top:14px">
+            <div class="form-group">
+              <label class="form-label">No. of Shipments</label>
+              <input type="number" class="form-input" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Commodity</label>
+              <select class="form-select"><option value="">Select…</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Customer Overall Potential</label>
+              <div style="display:flex;gap:6px">
+                <input type="number" class="form-input" placeholder="0.00" style="flex:1">
+                <div style="border:1.5px solid #e2e8f0;border-radius:8px;padding:9px 10px;font-size:12px;color:#64748b;font-weight:600;background:#f8fafc">INR</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Existing Potential</label>
+              <input type="text" class="form-input" placeholder="Alisped India P…" readonly style="background:#f8fafc;color:#64748b">
+            </div>
+          </div>
+
+          <div class="form-grid grid-1" style="margin-top:14px">
+            <div class="form-group">
+              <label class="form-label">Note</label>
+              <textarea class="form-textarea" placeholder="Add any relevant notes about this call…" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Contact Details -->
+      <div class="form-card">
+        <div class="card-header">
+          <div class="card-header-icon blue"><i class="ti ti-address-book" aria-hidden="true"></i></div>
+          <div>
+            <div class="card-header-title">Contact Details</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="margin-bottom:12px">
+            <span class="add-link"><i class="ti ti-plus" style="font-size:13px"></i> Add More Contacts</span>
+          </div>
+          <div class="contact-row">
+            <input type="checkbox" class="contact-check" checked>
+            <div class="form-group">
+              <label class="form-label">Contact Person <span class="req">*</span></label>
+              <input type="text" class="form-input" placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number <span class="req">*</span></label>
+              <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span class="req">*</span></label>
+              <input type="email" class="form-input" placeholder="email@company.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Designation <span class="req">*</span></label>
+              <input type="text" class="form-input" placeholder="e.g. Manager">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Follow Up -->
+      <div class="form-card">
+        <div class="card-header">
+          <div class="card-header-icon amber"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+          <div>
+            <div class="card-header-title">Follow Up Call</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-grid grid-3">
+            <div class="form-group">
+              <label class="form-label">Follow Up Required <span class="req">*</span></label>
+              <select class="form-select"><option>Yes</option><option>No</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Follow Up Date <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <input type="date" class="form-input">
+                <i class="ti ti-calendar icon" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Follow Up Action <span class="req">*</span></label>
+              <select class="form-select"><option>Callback</option><option>Visit</option><option>Email</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="form-actions">
+        <div class="actions-left">
+          <button class="btn-ghost"><i class="ti ti-arrow-left" style="font-size:14px"></i> Back</button>
+          <button class="btn-danger"><i class="ti ti-x" style="font-size:14px"></i> Cancel</button>
+        </div>
+        <div class="actions-right">
+          <button class="btn-primary"><i class="ti ti-device-floppy"></i> Save &amp; Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
